@@ -331,6 +331,16 @@ export const verifyRazorpay = async (req, res, next) => {
         });
       }
 
+      if (
+        !transaction.razorpayOrderId ||
+        transaction.razorpayOrderId !== razorpay_order_id
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Order ID does not match this transaction.",
+        });
+      }
+
       const expectedSignature = crypto
         .createHmac("sha256", keySecret)
         .update(`${razorpay_order_id}|${razorpay_payment_id}`)

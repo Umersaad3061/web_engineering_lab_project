@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import connectDB from "./config/mongodb.js";
+import userRouter from "./routes/userRoutes.js";
 import { notFoundHandler, errorHandler } from "./middlewares/errorHandler.js";
 
 const PORT = Number(process.env.PORT) || 4000;
@@ -55,6 +56,9 @@ app.get("/api/health", (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+// API Routes
+app.use("/api/user", userRouter);
 
 // Global error handlers
 app.use(notFoundHandler);

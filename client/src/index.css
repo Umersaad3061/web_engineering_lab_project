@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Outfit", system-ui, -apple-system, sans-serif;
+    color: #1f2937;
+    background: linear-gradient(180deg, #f0f9f8 0%, #fff7ed 50%, #f8fafc 100%);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: #007aff;
+    color: #ffffff;
+  }
+}
+
+.placeholder-color {
+  color: #cbd5e1;
+  font-weight: 300;
+}
+
+@keyframes subtleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: subtleFloat 5s ease-in-out infinite;
+}

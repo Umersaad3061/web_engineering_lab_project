@@ -233,7 +233,7 @@ export const paymentRazorpay = async (req, res, next) => {
         order: {
           id: demoTransaction.razorpayOrderId,
           amount: selectedPlan.price * 100,
-          currency: process.env.CURRENCY || "INR",
+          currency: process.env.CURRENCY || "USD",
           receipt: String(demoTransaction._id),
         },
         transactionId: String(demoTransaction._id),
@@ -253,7 +253,7 @@ export const paymentRazorpay = async (req, res, next) => {
 
     const options = {
       amount: selectedPlan.price * 100,
-      currency: process.env.CURRENCY || "INR",
+      currency: process.env.CURRENCY || "USD",
       receipt: String(transaction._id),
     };
 

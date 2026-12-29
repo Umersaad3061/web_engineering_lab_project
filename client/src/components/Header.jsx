@@ -75,7 +75,7 @@ const Header = () => {
       </motion.button>
 
       <motion.div
-        className="flex flex-wrap justify-center mt-14 gap-3 sm:gap-4"
+        className="grid grid-cols-3 sm:grid-cols-6 mt-14 gap-3 sm:gap-4 max-w-3xl w-full"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.65, duration: 0.8 }}
@@ -86,13 +86,13 @@ const Header = () => {
             key={item.id}
             onClick={() => onClickHandler(item.prompt)}
             whileHover={{ scale: 1.06, y: -4 }}
-            className="rounded-xl overflow-hidden shadow-md border border-white/70 focus:outline-none focus:ring-2 focus:ring-blue-500/50 cursor-pointer"
+            className="rounded-xl overflow-hidden shadow-md border border-white/70 focus:outline-none focus:ring-2 focus:ring-blue-500/50 cursor-pointer w-full"
             title={`Try prompt: "${item.prompt}"`}
           >
             <img
               src={item.url}
               alt={item.prompt}
-              className="w-20 sm:w-24 md:w-28 aspect-square object-cover block"
+              className="w-full aspect-square object-cover block"
             />
           </motion.button>
         ))}
